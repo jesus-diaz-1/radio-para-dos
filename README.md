@@ -1,11 +1,9 @@
 # Radio para dos
 
-Sintoniza cuatro estaciones con el dial o las flechas. El botón Jingle toca una cortina original. Cada canción abre su video oficial en YouTube.
-
-Abre `index.html` directamente en el navegador. Usa el tacto o Tab y Enter para los botones. Recarga para empezar de nuevo.
+Usa Play para cargar el reproductor oficial de YouTube. Pausa desde el radio o el video. El dial y las flechas cambian de canción en pausa. Si el navegador o YouTube restringe la reproducción usa el enlace oficial. La disponibilidad depende del proveedor.
 
 ## Edición
 
-En `estaciones`, cambia la frecuencia, el artista, el título, el ID del video oficial y la dedicatoria. Conserva cuatro filas. Web Audio solo se inicia al pulsar Jingle. El CSS, las ilustraciones y el JavaScript están dentro de `index.html`. Guarda en UTF-8 y prueba en móvil antes de subir el cambio a `main`. GitHub Pages usa la raíz de esa rama.
+Las cuatro filas de `estaciones` contienen frecuencia, artista, título, ID oficial y dedicatoria. Se necesita una URL HTTP(S). Al pedir reproducción se conecta con YouTube, que aplica sus condiciones y privacidad.
 
-Sin dependencias, cookies ni analítica. Todo lo que subas al repositorio será público.
+Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.
