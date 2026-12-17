@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio para dos</title>
+<meta name="description" content="Sintoniza cuatro estaciones con el dial o las flechas. El botón Jingle toca una cortina original. Cada canción abre su video oficial en YouTube.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;text-align:center;font:17px/1.45 system-ui,sans-serif}
+main{margin:auto;width:100%;padding:32px 16px 16px}
+footer{align-self:flex-end;padding:12px 20px 16px;font:12px system-ui}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(38px,7vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+small{font:bold 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+svg{display:block;width:100%;pointer-events:none}
+dialog{width:min(92%,425px);padding:32px 24px;border:none;color:inherit;background:#fffbef;box-shadow:0 18px 80px #26173536}
+dialog[open]{animation:appear .45s ease-out}
+dialog::backdrop{background:#26163385;backdrop-filter:blur(6px)}
+dialog h2{font-size:36px;margin:14px 0}
+dialog p{font:20px/1.55 Georgia,serif;white-space:pre-line}
+dialog button,.pill{background:var(--ink);color:white;padding:10px 22px;border-radius:30px;margin-top:18px;font:600 15px system-ui}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+
+body{color:#44291f;background:repeating-linear-gradient(90deg,#e3b58418 0 1px,transparent 1px 5px),radial-gradient(#ffe8b7,#e8aa7e);font-family:monospace}
+main{max-width:670px}
+h1{font-weight:bold;font-style:italic;margin-bottom:10px;letter-spacing:-.06em}
+#radio{position:relative;margin:70px auto 24px;padding:clamp(12px,4vw,30px);border:4px solid #492c27;border-radius:36px;background:linear-gradient(145deg,#4c9b8c,#24645e);box-shadow:inset 0 5px #acd5b27a,inset 0 -7px #163d3e,0 12px #462b29,0 23px 28px #5a291c55;display:grid;grid-template-columns:35% 1fr;gap:5%;align-items:center}
+#radio:before{content:"";position:absolute;bottom:100%;left:18%;width:58%;height:34px;border:12px solid #482c26;border-bottom:0;border-radius:24px 24px 0 0}
+#speaker{aspect-ratio:1;border-radius:50%;border:6px solid #ffce82;background:repeating-linear-gradient(0deg,#382723 0 4px,#a06740 4px 7px,#f3ba71 7px 9px);box-shadow:0 0 0 3px #312421,inset 0 0 22px #261513;display:grid;place-items:center}
+#speaker span{background:#f7d398;font:bold italic 26px Georgia;padding:5px 12px;border-radius:20px}
+#screen{background:#ffdb90;color:#49271e;box-shadow:inset 0 3px 8px #70331f77;border:3px solid #432b24;border-radius:12px;padding:8px 12px 0}
+#freq{font:bold clamp(22px,5vw,36px) monospace}
+input{display:block;width:100%;margin:0;height:44px;cursor:pointer;appearance:none;background:repeating-linear-gradient(90deg,#5d3021 0 1px,transparent 1px 5%) center/100% 16px no-repeat}
+input::-webkit-slider-thumb{appearance:none;background:#bd361e;width:7px;height:31px;border-radius:4px}
+input::-moz-range-thumb{background:#bd361e;width:7px;height:31px}
+nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px}
+nav button{border-radius:50%;background:radial-gradient(#f9dcaa,#cc9256);box-shadow:0 4px #302322;border:3px solid #50352b;font:bold 22px monospace}
+#sound{border-radius:10px;font:700 14px system-ui;padding:0 8px}
+section{padding:16px 6px}
+h2{font-size:clamp(27px,5vw,40px);margin:7px auto}
+#note{font:italic 21px/1.35 Georgia;margin:12px auto;max-width:420px}
+a{display:inline-block;background:#482c26;color:#fff0c8;padding:13px 20px;text-decoration:none;border-radius:6px;font:bold 15px system-ui}
+@media(max-width:500px){#radio{grid-template-columns:28% 1fr;border-radius:22px}#speaker span{font-size:18px;padding:3px 7px}#speaker{border-width:3px}header p{font-size:14px}#sound{font-size:12px}#screen{padding:6px 5px 0}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<body>
+<main><header><h1>Radio para dos</h1><p>Mueve el dial para cambiar de canción.</p></header>
+<div id="radio"><div id="speaker" aria-hidden="true"><span>FM</span></div>
+<div><div id="screen"><div id="freq"></div><input type="range" min="0" max="3" value="0" aria-label="Dial de estaciones"></div>
+<nav aria-label="Sintonizador"><button id="prev" aria-label="Estación anterior">‹</button><button id="sound" aria-label="Escuchar cortina musical original">♫ Jingle</button><button id="next" aria-label="Estación siguiente">›</button></nav></div></div>
+<section aria-live="polite"><small id="artist"></small><h2></h2><p id="note"></p><a target="_blank" rel="noopener noreferrer">Escuchar en YouTube ↗</a></section></main>
+<footer>Hecho por Emmanuel</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const estaciones=[
+['89.5','Coldplay','Yellow','yKNxeF4KMsY','Hay un segundo, justo antes de que sonrías, en el que ya se te iluminan los ojos. Esta va por ese segundo.'],
+['95.0','Ed Sheeran','Perfect','2Vv-BfVoq4g','¿Bailamos en la cocina? Yo aparto las sillas. Tú dime dónde pongo los pies.'],
+['100.5','John Legend','All of Me','450p7goxZqg','Quiero conocerte también en los días en que la respuesta a «¿cómo estás?» tarda un rato en salir.'],
+['106.0','Bruno Mars','Just the Way You Are','LjhCEhWiKXk','Si vieras la sonrisa que se me escapa cuando te veo llegar, entenderías por qué elegí esta canción.']
+];
+const dial=$('input');
+function cambiar(delta=0){
+ const i=(Number(dial.value)+delta+4)%4;
+ dial.value=i;
+ const [fm,artista,titulo,id,nota]=estaciones[i];
+ $('#freq').textContent=fm+' MHz';
+ dial.setAttribute('aria-valuetext',fm+' MHz, '+titulo);
+ $('#artist').textContent='0'+(i+1)+' / '+artista;
+ $('h2').textContent=titulo;$('#note').textContent=nota;
+ $('a').href='https://www.youtube.com/watch?v='+id;
+}
+dial.oninput=()=>cambiar();
+$('#prev').onclick=()=>cambiar(-1);
+$('#next').onclick=()=>cambiar(1);
+cambiar();
+let audio;
+$('#sound').onclick=async()=>{
+ audio??=new (window.AudioContext||window.webkitAudioContext)();
+ await audio.resume();
+ const b=$('#sound');b.disabled=true;b.textContent='♫ •••';
+ [0,7,4,11,9,7,12].forEach((n,i)=>{
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.17;
+ o.frequency.value=261.63*2**((n+Number(dial.value)*2)/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.085,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.55);
+ o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.6);
+ });
+ setTimeout(()=>{b.disabled=false;b.textContent='♫ Jingle'},1650);
+};
+</script>
+</body></html>
