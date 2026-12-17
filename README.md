@@ -1,9 +1,9 @@
 # Radio para dos
 
-Usa Play para cargar el reproductor oficial de YouTube. Pausa desde el radio o el video. El dial y las flechas cambian de canción en pausa. Si el navegador o YouTube restringe la reproducción usa el enlace oficial. La disponibilidad depende del proveedor.
+Pulsa Encender y usa el botón de reproducción o pausa del reproductor oficial de Deezer. La vista previa puede ser limitada y depender de la región y del navegador. Al cambiar el dial, la pista anterior se detiene y queda seleccionada la nueva sin reproducción automática. Apagar descarga el reproductor de la página. El enlace a YouTube abre el video oficial correspondiente.
 
 ## Edición
 
-Las cuatro filas de `estaciones` contienen frecuencia, artista, título, ID oficial y dedicatoria. Se necesita una URL HTTP(S). Al pedir reproducción se conecta con YouTube, que aplica sus condiciones y privacidad.
+En `index.html`, las cuatro filas de `estaciones` contienen frecuencia, artista, título, ID de YouTube y dedicatoria. Los números de `pistas` son los ID de Deezer en el mismo orden. Guarda en UTF-8 y publica desde la raíz de `main`. El repositorio es público, evita datos privados.
 
-Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.
+Usa Tab, Enter y las flechas del dial o la pantalla táctil. La página respeta la preferencia de movimiento reducido. Al encender la radio se conecta con Deezer, que aplica sus condiciones de privacidad y controla los botones y la duración del audio. No se alojan canciones ni carátulas en el repositorio.
