@@ -1,9 +1,9 @@
-# Radio para dos
+# Frecuencia bonita
 
-Pulsa Encender y usa el botón de reproducción o pausa del reproductor oficial de Deezer. La vista previa puede ser limitada y depender de la región y del navegador. Al cambiar el dial, la pista anterior se detiene y queda seleccionada la nueva sin reproducción automática. Apagar descarga el reproductor de la página. El enlace a YouTube abre el video oficial correspondiente.
+Gira la perilla, desliza el dial o pulsa una tecla de memoria. Encender carga el reproductor oficial de Deezer. Usa sus propios botones de reproducción y pausa. Las vistas previas y su duración dependen del proveedor y de tu región. Al cambiar la estación se detiene el audio. Cada enlace de YouTube abre el video oficial.
 
 ## Edición
 
-En `index.html`, las cuatro filas de `estaciones` contienen frecuencia, artista, título, ID de YouTube y dedicatoria. Los números de `pistas` son los ID de Deezer en el mismo orden. Guarda en UTF-8 y publica desde la raíz de `main`. El repositorio es público, evita datos privados.
+Las cuatro filas de `estaciones` indican frecuencia, artista, título, video y dedicatoria. Conserva el orden de los ID de `pistas`. La música procede exclusivamente del reproductor de Deezer, que se conecta tras encender la radio.
 
-Usa Tab, Enter y las flechas del dial o la pantalla táctil. La página respeta la preferencia de movimiento reducido. Al encender la radio se conecta con Deezer, que aplica sus condiciones de privacidad y controla los botones y la duración del audio. No se alojan canciones ni carátulas en el repositorio.
+El archivo `index.html` contiene las ilustraciones y la lógica. Conserva la codificación UTF-8. GitHub Pages sirve la raíz de `main`. Usa Tab y Enter para los botones. Las animaciones respetan la preferencia de movimiento reducido. Evita incluir datos privados en este repositorio público.

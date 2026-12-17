@@ -1,75 +1,73 @@
 <!doctype html>
-<html lang="es" data-version="2.1">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radio para dos</title>
-<meta name="description" content="Cuatro canciones que quiero bailar contigo, aunque haya que mover las sillas de la cocina.">
-<link rel="icon" href="data:,">
+<html lang="es" data-version="3">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frecuencia bonita</title><meta name="description" content="Una canción para cada vez que me pones de nervios."><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;text-align:center;font:17px/1.45 system-ui,sans-serif}
-main{margin:auto;width:100%;padding:32px 16px 16px}
-footer{align-self:flex-end;padding:12px 20px 16px;font:12px system-ui}
-h1,h2,p{margin:0}h1,h2{font:normal clamp(38px,7vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
-small{font:bold 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
-button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
-button{background:none;border:0;padding:0;min-height:44px;min-width:44px}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-svg{display:block;width:100%;pointer-events:none}
-dialog{width:min(92%,425px);padding:32px 24px;border:none;color:inherit;background:#fffbef;box-shadow:0 18px 80px #26173536}
-dialog[open]{animation:appear .45s ease-out}
-dialog::backdrop{background:#26163385;backdrop-filter:blur(6px)}
-dialog h2{font-size:36px;margin:14px 0}
-dialog p{font:20px/1.55 Georgia,serif;white-space:pre-line}
-dialog button,.pill{background:var(--ink);color:white;padding:10px 22px;border-radius:30px;margin-top:18px;font:600 15px system-ui}
-@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;font:17px/1.4 system-ui,sans-serif;text-align:center;display:flex;flex-direction:column;overflow-x:hidden}
+main{width:100%;margin:auto}h1,h2,p,figure{margin:0}
+button,a,input{touch-action:manipulation;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button{padding:0;min-width:44px;min-height:44px;border:none;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+svg{display:block;width:100%;pointer-events:none}footer{align-self:end;font:12px/1.4 system-ui;padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:2}
+[hidden]{display:none!important}
 
-body{color:#44291f;background:repeating-linear-gradient(90deg,#e3b58418 0 1px,transparent 1px 5px),radial-gradient(#ffe8b7,#e8aa7e);font-family:monospace}
-main{max-width:670px}
-h1{font-weight:bold;font-style:italic;margin-bottom:10px;letter-spacing:-.06em}
-#radio{position:relative;margin:70px auto 24px;padding:clamp(12px,4vw,30px);border:4px solid #492c27;border-radius:36px;background:linear-gradient(145deg,#4c9b8c,#24645e);box-shadow:inset 0 5px #acd5b27a,inset 0 -7px #163d3e,0 12px #462b29,0 23px 28px #5a291c55;display:grid;grid-template-columns:35% 1fr;gap:5%;align-items:center}
-#radio:before{content:"";position:absolute;bottom:100%;left:18%;width:58%;height:34px;border:12px solid #482c26;border-bottom:0;border-radius:24px 24px 0 0}
-#speaker{aspect-ratio:1;border-radius:50%;border:6px solid #ffce82;background:repeating-linear-gradient(0deg,#382723 0 4px,#a06740 4px 7px,#f3ba71 7px 9px);box-shadow:0 0 0 3px #312421,inset 0 0 22px #261513;display:grid;place-items:center}
-#speaker span{background:#f7d398;font:bold italic 26px Georgia;padding:5px 12px;border-radius:20px}
-#screen{background:#ffdb90;color:#49271e;box-shadow:inset 0 3px 8px #70331f77;border:3px solid #432b24;border-radius:12px;padding:8px 12px 0}
-#freq{font:bold clamp(22px,5vw,36px) monospace}
-input{display:block;width:100%;margin:0;height:44px;cursor:pointer;appearance:none;background:repeating-linear-gradient(90deg,#5d3021 0 1px,transparent 1px 5%) center/100% 16px no-repeat}
-input::-webkit-slider-thumb{appearance:none;background:#bd361e;width:7px;height:31px;border-radius:4px}
-input::-moz-range-thumb{background:#bd361e;width:7px;height:31px}
-nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px}
-nav button{border-radius:50%;background:radial-gradient(#f9dcaa,#cc9256);box-shadow:0 4px #302322;border:3px solid #50352b;font:bold 22px monospace}
-#sound{border-radius:10px;font:700 14px system-ui;padding:0 8px}
-section{padding:16px 6px}
-h2{font-size:clamp(27px,5vw,40px);margin:7px auto}
-#note{font:italic 21px/1.35 Georgia;margin:12px auto;max-width:420px}
-a{display:inline-block;background:#482c26;color:#fff0c8;padding:13px 20px;text-decoration:none;border-radius:6px;font:bold 15px system-ui}
-@media(max-width:500px){#radio{grid-template-columns:28% 1fr;border-radius:22px}#speaker span{font-size:18px;padding:3px 7px}#speaker{border-width:3px}header p{font-size:14px}#sound{font-size:12px}#screen{padding:6px 5px 0}}
+body{background:radial-gradient(ellipse at 50% 20%,#643853,transparent 70%),repeating-linear-gradient(120deg,#1d1930 0 12px,#201c33 12px 24px);color:#fff3c9;--rose:#ff917f}
+main{max-width:660px;padding:26px 14px 0}
+header{margin-bottom:18px}
+h1{font:italic bold clamp(36px,8.6vw,63px)/1 Georgia;letter-spacing:-.055em;transform:rotate(-4deg);text-shadow:0 3px #c64868,0 0 25px #fc5689}
+h1 em{color:#ffa899}header p{font:italic 18px Georgia;margin-top:14px}
+#radio{padding:14px;border:3px solid #1e1221;border-radius:22px;background:linear-gradient(157deg,#f3947c,#dd5965 55%,#ab3857);box-shadow:inset 0 4px #ffbc9d,0 8px #601d37,0 19px 28px #100d2080}
+#panel{display:grid;grid-template-columns:1fr minmax(65px,20%);gap:12px;align-items:center}
+#screen{background:linear-gradient(150deg,#20172c,#241832 52%,#171529);padding:8px 12px;border:3px solid #743544;border-radius:10px;box-shadow:inset 0 4px 12px #0009,0 1px #ffc9a4;text-align:left;color:#ffbc79;min-width:0}
+#freq{font:bold 20px monospace;letter-spacing:.09em;text-shadow:0 0 8px #ff6928}
+#led{float:right;vertical-align:middle;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#795157}
+.on #led{background:#80ffe2;box-shadow:0 0 12px #4bfacc}
+input{display:block;width:100%;height:36px;appearance:none;margin:0;background:repeating-linear-gradient(90deg,#ffc488 0 1px,transparent 1px 4%) center/100% 13px no-repeat;touch-action:pan-y}
+input::-webkit-slider-thumb{appearance:none;background:#ff7066;width:5px;height:27px;box-shadow:0 0 8px red}
+input::-moz-range-thumb{background:#ff7066;width:5px;height:27px}
+#knob{aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#4b3344 0 3deg,#20172b 3deg 6deg);position:relative;box-shadow:0 4px 5px #180f24;touch-action:none;cursor:grab}
+#knob:after{content:"";position:absolute;inset:9%;border-radius:50%;background:linear-gradient(90deg,transparent 47%,#642533 47% 53%,transparent 53%) top/100% 24% no-repeat,conic-gradient(#f8cc8e,#fff6cf,#b9876a,#fae4b1,#ecc58c);transform:rotate(var(--r));transition:.22s}
+#tape{margin-top:12px;background:#2a1b31;border-radius:13px;padding:11px;box-shadow:inset 0 2px 6px #110818;position:relative;overflow:hidden}
+#cassette{border-radius:8px;color:#3c1933;background:linear-gradient(#fae2af 0 42%,#ff9b6b 42% 49%,#e86968 49% 56%,#b94a70 56% 63%,#563265 63% 70%,#24203a 70%);padding:12px 10px;height:154px;box-shadow:0 4px #120d1e;position:relative}
+#cassette:before,#cassette:after{content:'✚';position:absolute;top:5px;font:12px monospace}#cassette:before{left:6px}#cassette:after{right:6px}
+#label{display:block;font:italic bold clamp(18px,5vw,26px) Georgia;transform:rotate(-3deg);margin:0 auto 9px;max-width:85%}
+#reels{margin:auto;background:#1f162e;border-radius:40px;display:flex;align-items:center;justify-content:space-between;padding:5px;width:76%;max-width:280px;border:2px solid #ecac93}
+#reels i{display:block;width:43px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#261830 0 31%,transparent 32% 51%,#ffc78e 52%),repeating-conic-gradient(#fff2cf 0 22deg,#41263e 22deg 60deg)}
+#reels b{width:32%;height:29px;background:radial-gradient(circle at left,#392639 35%,transparent 36%),radial-gradient(circle at right,#51364b 27%,transparent 28%),#b38e85;border-radius:4px}
+#cassette:after{right:6px}#cassette small{color:#ffcb92;letter-spacing:.24em;font:11px/36px monospace}
+.tune #reels i{animation:wind .75s ease-out}.tune #cassette{animation:insert .42s}
+@keyframes wind{to{transform:rotate(370deg)}}@keyframes insert{from{transform:translateY(-60%);opacity:.4}}
+#deck{height:305px}iframe{border:0;width:100%;height:100%;display:block;border-radius:8px}
+nav,#keys{display:flex;justify-content:center;gap:6px;margin:12px auto 4px}
+nav button,#keys button{font:bold 15px monospace;border-radius:6px;color:#342039;box-shadow:0 4px #772e48,inset 0 2px white;background:linear-gradient(#fff4d1,#ebbb8b);flex:1;min-height:45px}
+#keys button[aria-pressed=true],#sound[aria-pressed=true]{transform:translateY(3px);background:#33253a;color:#ffcd91;box-shadow:inset 0 3px #170d24}
+#sound{flex:2}#state{font:13px monospace;min-height:0;margin-top:8px}
+section{margin:28px auto 0;max-width:500px}
+#artist{font:bold 12px monospace;color:#ffb49c;letter-spacing:.16em;text-transform:uppercase}
+h2{font:bold italic 31px/1.2 Georgia;margin:6px 0}
+#note{font:italic 20px/1.32 Georgia;color:#3c2135;background:#fff1c9;transform:rotate(-1.5deg);padding:19px 14px 14px;margin:15px 0 6px;position:relative;box-shadow:3px 4px #0f0d2055}
+#note:before{content:"";position:absolute;top:-7px;left:39%;width:22%;height:14px;background:#ffa69bbd;transform:rotate(3deg)}
+.tune #note{animation:unroll .52s ease both}@keyframes unroll{from{transform:translateY(-13px) rotate(4deg);opacity:0}}
+a{font:14px/48px system-ui;display:inline-block;color:#ffd5cd}
+@media(max-width:425px){#radio{padding:9px}#tape{padding:5px}#deck{height:294px}main{padding:21px 9px 0}.on header p{display:none}#keys button{font-size:13px}}
 
-#deck{margin:0 auto;max-width:520px;height:310px;background:#291f1d;border:4px solid #492c27;border-radius:14px;overflow:hidden}
-#deck iframe{display:block;width:100%;height:100%;border:0}
-#state{font:bold 13px/1.5 monospace;margin:5px auto}
-#sound{min-width:74px}
-#sound[aria-pressed=true]{background:#492c27;color:#ffe4b2}
-#deck:has(iframe){animation:appear .35s both}
-@media(max-width:370px){main{padding-left:9px;padding-right:9px}#sound{padding:0 5px}}
-#radio{margin-top:52px}
-@media(max-width:360px){#radio{grid-template-columns:24% 1fr;gap:3%;padding:9px}#sound{min-width:64px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<body>
-<main><header><h1>Radio para dos</h1></header>
-<div id="radio"><div id="speaker" aria-hidden="true"><span>FM</span></div>
-<div><div id="screen"><div id="freq"></div><input type="range" min="0" max="3" value="0" aria-label="Dial de estaciones"></div>
-<nav aria-label="Sintonizador"><button id="prev" aria-label="Estación anterior">‹</button><button id="sound" aria-pressed="false">Encender</button><button id="next" aria-label="Estación siguiente">›</button></nav></div></div>
-<div id="deck" hidden></div><div role="status" id="state"></div><section aria-live="polite"><small id="artist"></small><h2></h2><p id="note"></p><a target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a></section></main>
+<body><main><header><h1>Frecuencia <em>bonita</em></h1><p>Te grabé un lado A y tres excusas para verte.</p></header>
+<div id="radio">
+<div id="panel"><div id="screen"><span id="led"></span><span id="freq"></span><input type="range" min="0" max="3" value="0" aria-label="Dial de estaciones"></div><div aria-hidden="true" id="knob"></div></div>
+<div id="tape"><div id="cassette"><span id="label">Para mi novia ♡</span><div id="reels"><i></i><b></b><i></i></div><small>STEREO · 01 / 04</small></div><div id="deck" hidden></div><div role="status" id="state"></div></div>
+<div id="keys" aria-label="Estaciones"><button aria-label="Estación 01">01</button><button aria-label="Estación 02">02</button><button aria-label="Estación 03">03</button><button aria-label="Estación 04">04</button></div>
+<nav aria-label="Sintonizador"><button id="prev" aria-label="Estación anterior">◀</button><button id="sound" aria-pressed="false">Encender</button><button id="next" aria-label="Estación siguiente">▶</button></nav></div>
+<section aria-live="polite"><small id="artist"></small><h2></h2><p id="note"></p><a target="_blank" rel="noopener noreferrer">Video oficial en YouTube ↗</a></section></main>
 <footer>Hecho por Emmanuel</footer>
 <script>
 'use strict';
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const estaciones=[
-['89.5','Ed Sheeran','Perfect','2Vv-BfVoq4g','¿Bailamos en la cocina? Yo aparto las sillas. Tú dime dónde pongo los pies.'],
-['95.0','Coldplay','Yellow','yKNxeF4KMsY','Si alguna vez me ves mirando hacia el asiento de al lado mientras manejo, es que empezó esta canción y me faltas tú, cantando.'],
-['100.5','John Legend','All of Me','450p7goxZqg','Quiero conocerte también en los días en que la respuesta a «¿cómo estás?» tarda un rato en salir.'],
+['89.5','Ed Sheeran','Perfect','2Vv-BfVoq4g','El próximo baile te lo pido yo. Aunque sea en el estacionamiento, con la música de tu cel y mis dos pies izquierdos.'],
+['95.0','Coldplay','Yellow','yKNxeF4KMsY','Si me ves cantándote esto en un semáforo, hazme el favor de no grabarme. O sí, pero me das un beso por los derechos.'],
+['100.5','John Legend','All of Me','450p7goxZqg','Me gusta tu voz de audio de las dos de la mañana. Esa que dice «ya me dormí» y me manda otro de cinco minutos.'],
 ['106.0','Bruno Mars','Just the Way You Are','LjhCEhWiKXk','Me mandas tres fotos para que te ayude a elegir y yo, que me quedaría con las tres, te pido otra.']
 ];
 const dial=$('input'),play=$('#sound'),state=$('#state'),deck=$('#deck');
@@ -78,7 +76,8 @@ let active=-1,started=false,timer;
 function sintonizar(){
  clearTimeout(timer);
  deck.replaceChildren();
- deck.hidden=!started;
+ deck.hidden=!started;$('#cassette').hidden=started;
+ document.body.classList.toggle('on',started);
  play.setAttribute('aria-pressed',String(started));
  play.textContent=started?'Apagar':'Encender';
  state.textContent='';
@@ -100,6 +99,11 @@ play.onclick=()=>{started=!started;sintonizar()};
 function cambiar(delta=0){
  const i=(Number(dial.value)+delta+4)%4;
  dial.value=i;
+ document.body.classList.remove('tune');void document.body.offsetWidth;document.body.classList.add('tune');
+ $('#knob').style.setProperty('--r',(-126+i*84)+'deg');
+ $('#cassette small').textContent='STEREO · 0'+(i+1)+' / 04';
+ $('#label').textContent=['Para mi novia ♡','A todo volumen','Para tus desvelos','La de tu sonrisa'][i];
+ all('#keys button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  if(active===i)return;
  active=i;
  if(started)sintonizar();
@@ -114,5 +118,16 @@ dial.oninput=()=>cambiar();
 $('#prev').onclick=()=>cambiar(-1);
 $('#next').onclick=()=>cambiar(1);
 cambiar();
-</script>
-</body></html>
+
+all('#keys button').forEach((b,i)=>b.onclick=()=>{dial.value=i;cambiar()});
+const knob=$('#knob');
+function turn(e){
+ const b=knob.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2;
+ if(Math.hypot(x,y)<6)return;
+ let n=Math.max(0,Math.min(3,Math.round((Math.atan2(x,-y)*180/Math.PI+126)/84)));
+ if(n!==active){dial.value=n;cambiar()}
+}
+knob.onpointerdown=e=>{knob.setPointerCapture(e.pointerId);turn(e)};
+knob.onpointermove=e=>{if(knob.hasPointerCapture(e.pointerId))turn(e)};
+
+</script></body></html>
