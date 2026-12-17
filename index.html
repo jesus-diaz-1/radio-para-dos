@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-version="3">
+<html lang="es" data-version="4">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Frecuencia bonita</title><meta name="description" content="Una canción para cada vez que me pones de nervios."><link rel="icon" href="data:,">
 <style>
@@ -65,13 +65,13 @@ a{font:14px/48px system-ui;display:inline-block;color:#ffd5cd}
 'use strict';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const estaciones=[
-['89.5','Ed Sheeran','Perfect','2Vv-BfVoq4g','El próximo baile te lo pido yo. Aunque sea en el estacionamiento, con la música de tu cel y mis dos pies izquierdos.'],
-['95.0','Coldplay','Yellow','yKNxeF4KMsY','Si me ves cantándote esto en un semáforo, hazme el favor de no grabarme. O sí, pero me das un beso por los derechos.'],
-['100.5','John Legend','All of Me','450p7goxZqg','Me gusta tu voz de audio de las dos de la mañana. Esa que dice «ya me dormí» y me manda otro de cinco minutos.'],
-['106.0','Bruno Mars','Just the Way You Are','LjhCEhWiKXk','Me mandas tres fotos para que te ayude a elegir y yo, que me quedaría con las tres, te pido otra.']
+['89.5','Bad Bunny y Bomba Estéreo','Ojitos Lindos','wAjHQXrIj9o','El próximo baile te lo pido yo. Aunque sea en el estacionamiento, con la música de tu cel y mis dos pies izquierdos.'],
+['95.0','Café Tacvba','Eres','98Akpf1ph2o','Si me ves cantándote esto en un semáforo, hazme el favor de no grabarme. O sí, pero me das un beso por los derechos.'],
+['100.5','Carla Morrison','Disfruto','_ruEj-XK1lA','Me gusta tu voz de audio de las dos de la mañana. Esa que dice «ya me dormí» y me manda otro de cinco minutos.'],
+['106.0','Maná y Juan Luis Guerra','Bendita Tu Luz','44kityInDvM','Me mandas tres fotos para que te ayude a elegir y yo, que me quedaría con las tres, te pido otra.']
 ];
 const dial=$('input'),play=$('#sound'),state=$('#state'),deck=$('#deck');
-const pistas=[142986206,3128096,70079770,8011850];
+const pistas=[1741494417,2250256,3729700522,797410];
 let active=-1,started=false,timer;
 function sintonizar(){
  clearTimeout(timer);
